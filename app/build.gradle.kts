@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "br.edu.fatecpg.applista"
+    namespace = "br.edu.fatecpg.applistafilmes"
     compileSdk = 36
 
     defaultConfig {

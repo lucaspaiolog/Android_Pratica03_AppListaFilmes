@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppLista" >
         <activity
-            android:name=".view.ListaUsuariosActivity"
+            android:name=".view.ListaFilmesActivity"
             android:exported="false" />
         <activity
             android:name=".view.MainActivity"

@@ -1,4 +1,4 @@
-package br.edu.fatecpg.applista
+package br.edu.fatecpg.applistafilmes
 
 import org.junit.Test
 

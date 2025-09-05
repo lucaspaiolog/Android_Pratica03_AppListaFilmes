@@ -5,10 +5,10 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".view.ListaUsuariosActivity">
+    tools:context="br.edu.fatecpg.applistafilmes.view.ListaFilmesActivity">
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_usuarios"
+        android:id="@+id/rv_filmes"
         android:layout_width="409dp"
         android:layout_height="729dp"
         android:layout_marginStart="1dp"
