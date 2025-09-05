@@ -35,16 +35,16 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         val skbAvaliacao = findViewById<SeekBar>(R.id.skb_avaliacao)
         val fabAvanca = findViewById<FloatingActionButton>(R.id.fab_avanca)
 
+        val tvValorAvaliacao = findViewById<TextView>(R.id.txv_valor_avaliacao)
+
         skbAvaliacao.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {}
-            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-            override fun onStopTrackingTouch(seekBar: SeekBar?) {
-                Toast.makeText(
-                    this@MainActivity,
-                    "Avaliação selecionada: ${seekBar?.progress}",
-                    Toast.LENGTH_SHORT
-                ).show()
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                val nota = progress / 10.0
+                tvValorAvaliacao.text = "$nota / 10"
             }
+
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
         })
 
         btnCadastrar.setOnClickListener {
@@ -55,12 +55,13 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
             if (cbxRomance.isChecked) generos.add(cbxRomance.text.toString())
 
             val nomeFilme = edtNomeFilme.text.toString()
-            val avaliacao = skbAvaliacao.progress
+
+            val avaliacao = skbAvaliacao.progress / 10.0
 
             if (nomeFilme.isBlank()) {
                 Toast.makeText(this, "Digite o nome do filme!", Toast.LENGTH_SHORT).show()
             } else {
-                val filme = Filme(nomeFilme, avaliacao, generos)
+                val filme = Filme(nomeFilme, generos, avaliacao)
                 dao.salvar(filme)
 
                 AlertDialog.Builder(this)
@@ -75,6 +76,7 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
                 cbxTerror.isChecked = false
                 cbxRomance.isChecked = false
                 skbAvaliacao.progress = 0
+                tvValorAvaliacao.text = "0.0 / 10"
             }
         }
 
